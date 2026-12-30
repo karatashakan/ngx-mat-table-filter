@@ -36,37 +36,37 @@
         }
       }
     },
-    "table-filter-app": {
+    "ngx-mat-table-filter-demo": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
         }
       },
-      "root": "projects/table-filter-app",
-      "sourceRoot": "projects/table-filter-app/src",
+      "root": "projects/ngx-mat-table-filter-demo",
+      "sourceRoot": "projects/ngx-mat-table-filter-demo/src",
       "prefix": "app",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/table-filter-app",
-            "index": "projects/table-filter-app/src/index.html",
-            "browser": "projects/table-filter-app/src/main.ts",
+            "outputPath": "dist/ngx-mat-table-filter-demo",
+            "index": "projects/ngx-mat-table-filter-demo/src/index.html",
+            "browser": "projects/ngx-mat-table-filter-demo/src/main.ts",
             "polyfills": [
               "zone.js"
             ],
-            "tsConfig": "projects/table-filter-app/tsconfig.app.json",
+            "tsConfig": "projects/ngx-mat-table-filter-demo/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/table-filter-app/public"
+                "input": "projects/ngx-mat-table-filter-demo/public"
               }
             ],
             "styles": [
               "@angular/material/prebuilt-themes/azure-blue.css",
-              "projects/table-filter-app/src/styles.scss"
+              "projects/ngx-mat-table-filter-demo/src/styles.scss"
             ],
             "scripts": []
           },
@@ -98,10 +98,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "table-filter-app:build:production"
+              "buildTarget": "ngx-mat-table-filter-demo:build:production"
             },
             "development": {
-              "buildTarget": "table-filter-app:build:development"
+              "buildTarget": "ngx-mat-table-filter-demo:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -116,17 +116,17 @@
               "zone.js",
               "zone.js/testing"
             ],
-            "tsConfig": "projects/table-filter-app/tsconfig.spec.json",
+            "tsConfig": "projects/ngx-mat-table-filter-demo/tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
-                "input": "projects/table-filter-app/public"
+                "input": "projects/ngx-mat-table-filter-demo/public"
               }
             ],
             "styles": [
               "@angular/material/prebuilt-themes/azure-blue.css",
-              "projects/table-filter-app/src/styles.scss"
+              "projects/ngx-mat-table-filter-demo/src/styles.scss"
             ],
             "scripts": []
           }

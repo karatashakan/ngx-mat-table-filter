@@ -14,16 +14,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'table-filter-app' title`, () => {
+  it(`should have the 'ngx-mat-table-filter-demo' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('table-filter-app');
+    expect(app.title).toEqual('ngx-mat-table-filter-demo');
   });
 
   it('should render title', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, table-filter-app');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, ngx-mat-table-filter-demo');
   });
 });

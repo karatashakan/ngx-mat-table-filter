@@ -1,0 +1,162 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <h1>Employee Directory</h1>
+      <p>Manage and explore employee records</p>
+    </div>
+  </header>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon employees-icon">
+        <mat-icon>groups</mat-icon>
+      </div>
+      <div>
+        <span class="stat-label">Employees</span>
+        <strong>{{ totalEmployees }}</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon departments-icon">
+        <mat-icon>business</mat-icon>
+      </div>
+      <div>
+        <span class="stat-label">Departments</span>
+        <strong>{{ departmentCount }}</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div>
+        <span class="stat-label">Active employees</span>
+        <strong>{{ activeEmployees }}</strong>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="table-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Employees</h2>
+        <p>Employee records</p>
+      </div>
+    </div>
+
+    <div class="table-container">
+
+      <table
+        mat-table
+        [dataSource]="dataSource"
+        matSort
+        vexFilter
+        class="employee-table">
+
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Employee ID
+          </th>
+          <td mat-cell *matCellDef="let employee">
+            <span class="employee-id">{{ employee.id }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Name -->
+        <ng-container matColumnDef="name">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            [filterHeader]="nameFilter">
+            Name
+          </th>
+          <td mat-cell *matCellDef="let employee">
+            <span class="employee-name">{{ employee.name }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Department -->
+        <ng-container matColumnDef="department">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            [filterHeader]="departmentFilter">
+            Department
+          </th>
+          <td mat-cell *matCellDef="let employee">
+            {{ employee.department }}
+          </td>
+        </ng-container>
+
+        <!-- Position -->
+        <ng-container matColumnDef="position">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Position
+          </th>
+          <td mat-cell *matCellDef="let employee">
+            {{ employee.position }}
+          </td>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            [filterHeader]="statusFilter">
+            Status
+          </th>
+          <td mat-cell *matCellDef="let employee">
+            <span
+              class="status-badge"
+              [class.status-active]="employee.status === 'Active'"
+              [class.status-inactive]="employee.status === 'Inactive'">
+              {{ employee.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Hire Date -->
+        <ng-container matColumnDef="hireDate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Hire date
+          </th>
+          <td mat-cell *matCellDef="let employee">
+            {{ formatDate(employee.hireDate) }}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="no-data-cell" [attr.colspan]="displayedColumns.length">
+            No employees found.
+          </td>
+        </tr>
+
+      </table>
+
+      <mat-paginator
+        [pageSize]="5"
+        [pageSizeOptions]="[5, 10, 20]"
+        showFirstLastButtons>
+      </mat-paginator>
+
+    </div>
+
+  </section>
+
+</div>
