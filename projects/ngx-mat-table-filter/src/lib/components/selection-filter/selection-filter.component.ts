@@ -51,7 +51,24 @@ export interface Option {
       </section>
     </form>
   `,
-  styles: ``
+  styles: `ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background-color: #f1f5f9;
+  }
+}`
 })
 export class SelectionFilterComponent implements IFilter, OnInit {
   closable: EventEmitter<boolean>;

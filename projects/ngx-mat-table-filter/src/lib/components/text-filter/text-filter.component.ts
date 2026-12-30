@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, UntypedFormControl } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,7 +23,11 @@ import { FilterConfigInterface } from '../../header-filter/interfaces/filter-con
       </mat-form-field>
     </form>
   `,
-  styles: ``,
+  styles: `
+    mat-form-field {
+      width: 100%;
+    }
+  `,
   imports: [
     FormsModule,
     ReactiveFormsModule,

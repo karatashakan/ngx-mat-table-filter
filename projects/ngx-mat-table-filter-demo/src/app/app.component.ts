@@ -101,6 +101,11 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     ]
   };
 
+  hireDateFilter: FilterConfigInterface = {
+    title: 'Hire date',
+    type: 'daterange'
+  };
+
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
@@ -113,17 +118,46 @@ export class AppComponent implements AfterViewInit, OnDestroy {
           return true;
         }
 
-        const value = String(rule.value).toLowerCase();
-
         switch (rule.field) {
-          case 'name':
+          case 'name': {
+            const value = String(rule.value).toLowerCase();
             return employee.name.toLowerCase().includes(value);
+          }
 
           case 'department':
           case 'status':
             return Array.isArray(rule.value)
               ? rule.value.includes(employee[rule.field])
               : employee[rule.field] === rule.value;
+
+          case 'hireDate': {
+            if (!Array.isArray(rule.value)) {
+              return true;
+            }
+
+            const [startValue, endValue] = rule.value;
+
+            const hireDate = employee.hireDate.getTime();
+
+            if (startValue) {
+              const startDate = new Date(startValue).getTime();
+
+              if (hireDate < startDate) {
+                return false;
+              }
+            }
+
+            if (endValue) {
+              const endDate = new Date(endValue);
+              endDate.setHours(23, 59, 59, 999);
+
+              if (hireDate > endDate.getTime()) {
+                return false;
+              }
+            }
+
+            return true;
+          }
 
           default:
             return true;

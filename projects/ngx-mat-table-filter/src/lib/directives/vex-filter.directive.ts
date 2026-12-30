@@ -12,18 +12,12 @@ export class Filter {
 })
 export class VexFilterDirective {
 
-  filterRules: Filter[];
+  filterRules: Filter[] = [];
 
-  readonly valueChange: EventEmitter<Filter[]>;
-
-  constructor() {
-    this.filterRules = [];
-    this.valueChange = new EventEmitter();
-  }
+  readonly valueChange = new EventEmitter<Filter[]>();
 
   addFilterRule(rule: Filter): void {
     this._deleteFilterRule(rule);
-
     this.filterRules.push(rule);
     this.emitChanges();
   }
@@ -33,13 +27,10 @@ export class VexFilterDirective {
     this.emitChanges();
   }
 
-  private _deleteFilterRule(rule: Filter) {
-    const filteredRules: Filter[] = this.filterRules
-    .filter(existingRule => existingRule.field === rule.field);
-
-    for (let i = 0; i < filteredRules.length; i++) {
-      this.filterRules.splice(this.filterRules.indexOf(filteredRules[i]), 1);
-    }
+  private _deleteFilterRule(rule: Filter): void {
+    this.filterRules = this.filterRules.filter(
+      existingRule => existingRule.field !== rule.field
+    );
   }
 
   private emitChanges(): void {
