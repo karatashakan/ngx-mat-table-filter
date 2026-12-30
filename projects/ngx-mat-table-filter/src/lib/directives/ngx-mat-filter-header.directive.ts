@@ -3,18 +3,19 @@ import { MatColumnDef } from "@angular/material/table";
 import { FilterConfigInterface } from "../header-filter/interfaces/filter-config.interface";
 import { Dialog, DialogConfig } from "@angular/cdk/dialog";
 import { ConnectedPosition, Overlay } from "@angular/cdk/overlay";
-import { Filter, VexFilterDirective } from "./vex-filter.directive";
+import { Filter, NgxMatTableFilterDirective } from "./ngx-mat-table-filter.directive";
 import { NgxMatTableFilterComponent } from "../ngx-mat-table-filter.component";
 
 @Directive({
-  selector: '[filterHeader]'
+  selector: '[ngxMatFilterHeader]',
+  standalone: true
 })
-export class FilterHeaderDirective implements AfterViewInit {
+export class NgxMatFilterHeaderDirective implements AfterViewInit {
 
   columnData: FilterConfigInterface | undefined;
   dialog!: HTMLDivElement;
   readonly filter: EventEmitter<any> = new EventEmitter();
-  @Input() filterHeader: FilterConfigInterface | undefined;
+  @Input() ngxMatFilterHeader!: FilterConfigInterface;
 
   @HostListener('document:click', ['$event'])
   clickOut(event: any) {
@@ -34,16 +35,16 @@ export class FilterHeaderDirective implements AfterViewInit {
     private dlgService: Dialog,
     private overlay: Overlay,
     private viewContainerRef: ViewContainerRef,
-    private vexFilter: VexFilterDirective) {
+    private vexFilter: NgxMatTableFilterDirective) {
   }
 
   ngAfterViewInit(): void {
 
-    if (this.filterHeader) {
-      this.filterHeader.columnDef = this.host;
+    if (this.ngxMatFilterHeader) {
+      this.ngxMatFilterHeader.columnDef = this.host;
 
-      this.columnData = this.filterHeader;
-      this.columnData.options = this.filterHeader && this.filterHeader.options ? this.filterHeader.options : []
+      this.columnData = this.ngxMatFilterHeader;
+      this.columnData.options = this.ngxMatFilterHeader && this.ngxMatFilterHeader.options ? this.ngxMatFilterHeader.options : []
 
       this.appendFilterIcon();
     }

@@ -3,14 +3,14 @@ import { AfterViewInit, Component, ComponentRef, EventEmitter, Inject, Renderer2
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { FilterConfigInterface } from './header-filter/interfaces/filter-config.interface';
-import { Filter } from './directives/vex-filter.directive';
+import { Filter } from './directives/ngx-mat-table-filter.directive';
 import { DateRangeFilterComponent } from './components/date-range-filter/date-range-filter.component';
 import { SelectionFilterComponent } from './components/selection-filter/selection-filter.component';
 import { TextFilterComponent } from './components/text-filter/text-filter.component';
 import { IFilter } from './interfaces/filter.interface';
 
 @Component({
-  selector: 'lib-ngx-mat-table-filter',
+  selector: 'ngx-mat-table-filter',
   imports: [
     MatButtonModule
   ],

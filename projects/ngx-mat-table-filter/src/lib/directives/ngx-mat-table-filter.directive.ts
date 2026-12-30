@@ -7,10 +7,10 @@ export class Filter {
 };
 
 @Directive({
-  selector: '[vexFilter]',
+  selector: '[ngxMatTableFilter]',
   standalone: true
 })
-export class VexFilterDirective {
+export class NgxMatTableFilterDirective {
 
   filterRules: Filter[] = [];
 

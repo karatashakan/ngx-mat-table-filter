@@ -1,59 +1,77 @@
+
 # ngx-mat-table-filter
-An advanced Angular Material table filter library that aims filtering using table columns.
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.7.
 
-## Development server
+A lightweight Angular library that adds configurable filter controls to Angular Material table headers.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Text filtering
+- Single and multiple selection filtering
+- Date range filtering
+- Angular Material table integration
+- Standalone Angular directives
+- Customizable filter configurations
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Demo
 
-## Code scaffolding
+The repository includes a demo application demonstrating the library's filtering capabilities.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+To run the demo:
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+## Requirements
 
-To build the project run:
+- Angular 19+
+- Angular Material 19+
+- Angular CDK 19+
+
+## Installation
+
+Install the library from npm:
 
 ```bash
-ng build
+npm install @karatashakan/ngx-mat-table-filter
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+For installation instructions and usage examples, see the [Library README](projects/ngx-mat-table-filter/README.md).
 
-## Running unit tests
+## Project Structure
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+```text
+ngx-mat-table-filter/
+├── projects/
+│   ├── ngx-mat-table-filter/       # Angular library
+│   └── ngx-mat-table-filter-demo/  # Demo application
+├── README.md
+└── LICENSE.txt
+```
+
+## Development
+
+Clone the repository:
 
 ```bash
-ng test
+git clone https://github.com/karatashakan/ngx-mat-table-filter.git
+cd ngx-mat-table-filter
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Build the library:
 
 ```bash
-ng e2e
+npm run build:lib
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Run the demo application:
 
-## Additional Resources
+```bash
+npm start
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## License
+
+This project is licensed under the [MIT License](LICENSE.txt).

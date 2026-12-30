@@ -10,10 +10,10 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatIconModule } from '@angular/material/icon';
 import { Subscription } from 'rxjs';
-
-import { VexFilterDirective, Filter } from '../../../ngx-mat-table-filter/src/lib/directives/vex-filter.directive';
-import { FilterHeaderDirective } from '../../../ngx-mat-table-filter/src/lib/directives/filter-header.directive';
-import { FilterConfigInterface } from '../../../ngx-mat-table-filter/src/lib/header-filter/interfaces/filter-config.interface';
+import { NgxMatTableFilterDirective, NgxMatFilterHeaderDirective } from '@karatashakan/ngx-mat-table-filter';
+import type {
+  Filter, FilterConfigInterface
+} from '@karatashakan/ngx-mat-table-filter';
 
 interface Employee {
   id: string;
@@ -32,8 +32,8 @@ interface Employee {
     MatPaginatorModule,
     MatSortModule,
     MatIconModule,
-    VexFilterDirective,
-    FilterHeaderDirective
+    NgxMatTableFilterDirective,
+    NgxMatFilterHeaderDirective
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
@@ -68,7 +68,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
-  @ViewChild(VexFilterDirective) filterDirective!: VexFilterDirective;
+  @ViewChild(NgxMatTableFilterDirective) filterDirective!: NgxMatTableFilterDirective;
 
   private filterSubscription?: Subscription;
 

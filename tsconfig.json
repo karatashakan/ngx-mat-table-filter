@@ -10,7 +10,7 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "ngx-mat-table-filter": [
+      "@karatashakan/ngx-mat-table-filter": [
         "./dist/ngx-mat-table-filter"
       ]
     },

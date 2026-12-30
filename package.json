@@ -1,12 +1,20 @@
 {
   "name": "ngx-mat-table-filter",
   "version": "0.0.0",
+  "description": "An Angular library for filtering Angular Material tables.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karatashakan/ngx-mat-table-filter.git"
+  },
+  "homepage": "https://github.com/karatashakan/ngx-mat-table-filter#readme",
   "scripts": {
     "ng": "ng",
     "start": "ng serve ngx-mat-table-filter-demo",
     "build": "ng build ngx-mat-table-filter-demo",
     "build:lib": "ng build ngx-mat-table-filter",
     "watch": "ng build ngx-mat-table-filter-demo --watch --configuration development",
+    "watch:lib": "ng build ngx-mat-table-filter --watch",
     "test": "ng test"
   },
   "private": true,

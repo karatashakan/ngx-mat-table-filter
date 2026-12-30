@@ -1,124 +1,228 @@
-# NgxMatTableFilter
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
+# @karatashakan/ngx-mat-table-filter
 
-## Installing
+An Angular library that adds configurable filter controls to Angular Material table headers.
 
-To install `ngx-mat-table-filter` library, run:
+## Features
+
+- Text filtering
+- Single and multiple selection filtering
+- Date range filtering
+- Easy integration with Angular Material tables
+- Configurable filter options
+- Standalone Angular directives
+
+## Requirements
+
+- Angular 19+
+- Angular Material 19+
+- Angular CDK 19+
+
+## Installation
+
+Install the package:
 
 ```bash
-npm install ngx-mat-table-filter
+npm install @karatashakan/ngx-mat-table-filter
+```
+
+If Angular Material and CDK are not already installed:
+
+```bash
+ng add @angular/material
 ```
 
 ## Usage
 
-```js
-defaultFilter: {title: string, type: string, multiple: bool} = 
-{
-   title: 'Name',
-   type: 'text',
-   multiple: false
+### 1. Import the Directives
+
+Import the directives into your standalone component:
+
+```typescript
+import {
+  NgxMatTableFilterDirective,
+  NgxMatFilterHeaderDirective
+} from '@karatashakan/ngx-mat-table-filter';
+
+import type {
+  Filter,
+  FilterConfigInterface
+} from '@karatashakan/ngx-mat-table-filter';
+```
+
+Add them to the component's `imports`:
+
+```typescript
+@Component({
+  selector: 'app-employee-list',
+  standalone: true,
+  imports: [
+    NgxMatTableFilterDirective,
+    NgxMatFilterHeaderDirective
+  ],
+  templateUrl: './employee-list.component.html'
+})
+export class EmployeeListComponent {
+}
+```
+
+### 2. Configure Filters
+
+Create a filter configuration for each column you want to filter:
+
+```typescript
+nameFilter: FilterConfigInterface = {
+  title: 'Filter by name',
+  type: 'text'
+};
+
+departmentFilter: FilterConfigInterface = {
+  title: 'Filter by department',
+  type: 'selection',
+  multiple: true,
+  options: [
+    { value: 'Engineering', text: 'Engineering' },
+    { value: 'Finance', text: 'Finance' },
+    { value: 'Sales', text: 'Sales' }
+  ]
+};
+
+hireDateFilter: FilterConfigInterface = {
+  title: 'Filter by hire date',
+  type: 'daterange'
 };
 ```
 
+### 3. Add Directives to the Table
+
+Use `ngxMatTableFilter` on the Material table and `ngxMatFilterHeader` on the columns you want to filter:
+
 ```html
-<table mat-table [dataSource]="dataSource" matSort matSortDirection="desc" vexFilter>
-    <!-- Name Column -->
-    <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef mat-sort-header [filterHeader]="defaultFilter"> Name </th>
-      <td mat-cell *matCellDef="let item"> {{item.name}} </td>
-    </ng-container>
+<table
+  mat-table
+  [dataSource]="dataSource"
+  ngxMatTableFilter
+>
+  <ng-container matColumnDef="name">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      [ngxMatFilterHeader]="nameFilter">
+      Name
+    </th>
+
+    <td mat-cell *matCellDef="let employee">
+      {{ employee.name }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="department">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      [ngxMatFilterHeader]="departmentFilter">
+      Department
+    </th>
+
+    <td mat-cell *matCellDef="let employee">
+      {{ employee.department }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="hireDate">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      [ngxMatFilterHeader]="hireDateFilter">
+      Hire Date
+    </th>
+
+    <td mat-cell *matCellDef="let employee">
+      {{ employee.hireDate }}
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 </table>
 ```
 
-## Running unit tests
+### 4. Handle Filter Changes
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+The library provides filter rules through the `valueChange` event. Apply these rules to your table data source.
 
-```bash
-ng test
+For example, with `MatTableDataSource`:
+
+```typescript
+@ViewChild(NgxMatTableFilterDirective)
+filterDirective!: NgxMatTableFilterDirective;
+
+ngAfterViewInit(): void {
+  this.filterDirective.valueChange.subscribe(
+    (rules: Filter[]) => {
+      this.dataSource.filter = JSON.stringify(rules);
+    }
+  );
+}
 ```
 
-## Running end-to-end tests
+You must implement your own `filterPredicate` to apply the filter rules to your data.
 
-For end-to-end (e2e) testing, run:
+The library provides the filter UI and filter rules; filtering the actual data is handled by your application.
 
-```bash
-ng e2e
+## Supported Filter Types
+
+| Type | Description |
+|---|---|
+| `text` | Text input filtering |
+| `selection` | Single or multiple selection filtering |
+| `daterange` | Date range filtering |
+
+## Filter Configuration
+
+`FilterConfigInterface` supports the following properties:
+
+| Property | Type | Description |
+|---|---|---|
+| `title` | `string` | Filter title |
+| `type` | `text \| selection \| daterange \| null` | Filter type |
+| `multiple` | `boolean` | Enables multiple values where supported |
+| `options` | `array` | Available options for selection filters |
+| `filterName` | `string` | Custom field name used in filter rules |
+| `columnDef` | `MatColumnDef` | Associated table column definition |
+
+### Selection Options
+
+Each selection option has the following structure:
+
+```typescript
+{
+  value: string | number | boolean;
+  text: string;
+  checked?: boolean;
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Filter Rules
 
-## Additional Resources
+The `valueChange` event emits an array of filter rules.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Each rule contains:
 
+| Property | Description |
+|---|---|
+| `field` | Column or custom filter field |
+| `op` | Filter operator |
+| `value` | Filter value |
 
+Supported operators include:
 
+- `equal`
+- `or`
+- `between`
 
+Your application determines how these operators are applied to the underlying data.
 
+## License
 
-
-<!-- # NgxMatTableFilter
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the library, run:
-
-```bash
-ng build ngx-mat-table-filter
-```
-
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
-
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-   ```bash
-   cd dist/ngx-mat-table-filter
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page. -->
+This project is licensed under the [MIT License](LICENSE.txt).
