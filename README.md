@@ -1,6 +1,11 @@
 
 # ngx-mat-table-filter
 
+[![npm version](https://img.shields.io/npm/v/@karatashakan/ngx-mat-table-filter)](https://www.npmjs.com/package/@karatashakan/ngx-mat-table-filter)
+[![npm downloads](https://img.shields.io/npm/dm/@karatashakan/ngx-mat-table-filter)](https://www.npmjs.com/package/@karatashakan/ngx-mat-table-filter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
+
+
 A lightweight Angular library that adds configurable filter controls to Angular Material table headers.
 
 ## Features
