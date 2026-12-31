@@ -21,7 +21,19 @@
   "bugs": {
     "url": "https://github.com/karatashakan/ngx-mat-table-filter/issues"
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  }
+  "keywords": [
+    "angular",
+    "angular-material",
+    "angular-material-table",
+    "material-table",
+    "mat-table",
+    "mat-table-filter",
+    "angular-material-table-filter",
+    "table-header-filter",
+    "header-filter",
+    "column-header-filter",
+    "column-filter",
+    "table-filter",
+    "ngx-mat-table-filter"
+  ]
 }
